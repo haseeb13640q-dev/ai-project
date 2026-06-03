@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio — AI Automation Engineer & Software Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Manrope', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        surface: {
+                            50: '#fafafa',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            300: '#d4d4d4',
+                            400: '#a3a3a3',
+                            500: '#737373',
+                            600: '#525252',
+                            700: '#404040',
+                            800: '#262626',
+                            900: '#171717',
+                            950: '#0a0a0a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #262626; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #404040; }
+        ::selection { background: #0ea5e9; color: white; }
+
+        body { background: #0a0a0a; color: #ffffff; }
+
+        .typewriter-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1em;
+            background: #0ea5e9;
+            margin-left: 4px;
+            animation: blink 1s step-end infinite;
+            vertical-align: text-bottom;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(1deg); }
+            66% { transform: translateY(5px) rotate(-1deg); }
+        }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-float-delayed { animation: float 6s ease-in-out 2s infinite; }
+        .animate-float-slow { animation: float 8s ease-in-out 1s infinite; }
+
+        @keyframes glow-pulse {
+            0%, 100% { opacity: 0.15; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(1.05); }
+        }
+        .animate-glow { animation: glow-pulse 4s ease-in-out infinite; }
+
+        .grid-pattern {
+            background-image:
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+
+        .noise-overlay::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .card-spotlight {
+            position: relative;
+            overflow: hidden;
+        }
+        .card-spotlight::before {
+            content: '';
+            position: absolute;
+            top: var(--mouse-y, -100px);
+            left: var(--mouse-x, -100px);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(14,165,233,0.06) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 0;
+            transition: opacity 0.3s;
+            opacity: 0;
+        }
+        .card-spotlight:hover::before { opacity: 1; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger-children > *:nth-child(1) { transition-delay: 0ms; }
+        .stagger-children > *:nth-child(2) { transition-delay: 100ms; }
+        .stagger-children > *:nth-child(3) { transition-delay: 200ms; }
+        .stagger-children > *:nth-child(4) { transition-delay: 300ms; }
+        .stagger-children > *:nth-child(5) { transition-delay: 400ms; }
+        .stagger-children > *:nth-child(6) { transition-delay: 500ms; }
+
+        .gradient-border {
+            position: relative;
+        }
+        .gradient-border::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(14,165,233,0.3), transparent 50%, rgba(14,165,233,0.1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        .tag-pill {
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tag-pill:hover {
+            background: rgba(14,165,233,0.15);
+            border-color: rgba(14,165,233,0.4);
+            color: #0ea5e9;
+            transform: translateY(-2px);
+        }
+
+        .input-glow:focus {
+            box-shadow: 0 0 0 1px rgba(14,165,233,0.3), 0 0 20px -5px rgba(14,165,233,0.15);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #0ea5e9;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateX(-50%);
+            border-radius: 1px;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .project-img {
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+
+        @keyframes status-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0.4); }
+            50% { box-shadow: 0 0 0 6px rgba(52,211,153,0); }
+        }
+        .status-dot { animation: status-pulse 2s ease-in-out infinite; }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee { animation: marquee 30s linear infinite; }
+
+        .toast {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <div id="toast-container" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="#hero" class="flex items-center gap-3 group">
+                    <div class="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center transition-transform duration-300 group-hover:rotate-12">
+                        <span class="iconify text-white text-sm" data-icon="lucide:terminal"></span>
+                    </div>
+                    <span class="font-heading font-semibold text-white tracking-tight">dev<span class="text-sky-500">.</span>folio</span>
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#about" class="nav-link text-sm text-surface-400 hover:text-white transition-colors duration-300">About</a>
+                    <a href="#projects" class="nav-link text-sm text-surface-400 hover:text-white transition-colors duration-300">Projects</a>
+                    <a href="#skills" class="nav-link text-sm text-surface-400 hover:text-white transition-colors duration-300">Skills</a>
+                    <a href="#contact" class="nav-link text-sm text-surface-400 hover:text-white transition-colors duration-300">Contact</a>
+                    <a href="#contact" class="ml-2 px-5 py-2 text-xs font-medium uppercase tracking-widest text-white bg-sky-500 hover:bg-sky-600 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-sky-500/25">
+                        Let's Talk
+                    </a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden w-10 h-10 flex items-center justify-center text-surface-400 hover:text-white transition-colors">
+                    <span class="iconify text-xl" data-icon="lucide:menu" id="menu-icon"></span>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden bg-surface-950/95 backdrop-blur-xl border-t border-white/5">
+            <div class="px-6 py-6 flex flex-col gap-4">
+                <a href="#about" class="mobile-nav-link text-surface-400 hover:text-white transition-colors py-2">About</a>
+                <a href="#projects" class="mobile-nav-link text-surface-400 hover:text-white transition-colors py-2">Projects</a>
+                <a href="#skills" class="mobile-nav-link text-surface-400 hover:text-white transition-colors py-2">Skills</a>
+                <a href="#contact" class="mobile-nav-link text-surface-400 hover:text-white transition-colors py-2">Contact</a>
+                <a href="#contact" class="mt-2 px-5 py-3 text-xs font-medium uppercase tracking-widest text-white bg-sky-500 rounded-full text-center">Let's Talk</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden noise-overlay">
+        <div class="absolute inset-0 grid-pattern"></div>
+        <div class="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-sky-500/10 rounded-full blur-[120px] animate-glow"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-sky-600/5 rounded-full blur-[100px] animate-glow" style="animation-delay: 2s;"></div>
+
+        <div class="absolute top-20 right-[15%] w-20 h-20 border border-white/5 rounded-2xl animate-float rotate-12 hidden lg:block"></div>
+        <div class="absolute bottom-32 left-[10%] w-16 h-16 border border-sky-500/10 rounded-full animate-float-delayed hidden lg:block"></div>
+        <div class="absolute top-1/3 left-[8%] w-2 h-2 bg-sky-500/40 rounded-full animate-float-slow hidden lg:block"></div>
+        <div class="absolute bottom-1/3 right-[12%] w-1.5 h-1.5 bg-sky-400/30 rounded-full animate-float hidden lg:block"></div>
+
+        <div class="relative z-10 max-w-screen-2xl mx-auto px-6 text-center">
+            <div class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-sm mb-8">
+                <span class="w-2 h-2 bg-emerald-400 rounded-full status-dot"></span>
+                <span class="text-xs font-medium text-surface-400 tracking-wide">Available for new projects</span>
+            </div>
+
+            <h1 class="reveal font-heading font-semibold text-5xl md:text-7xl lg:text-8xl tracking-tighter leading-[0.95] mb-6">
+                <span class="block text-white">I Build</span>
+                <span class="block mt-2">
+                    <span id="typewriter-text" class="text-sky-500"></span><span class="typewriter-cursor"></span>
+                </span>
+            </h1>
+
+            <p class="reveal text-lg md:text-xl font-light text-surface-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+                AI Automation Engineer & Software Developer — bridging the gap between
+                <span class="text-white/80">intelligent systems</span> and
+                <span class="text-white/80">business strategy</span>.
+            </p>
+
+            <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#projects" class="group px-8 py-4 bg-white text-surface-950 text-sm font-medium rounded-full hover:bg-sky-500 hover:text-white transition-all duration-300 hover:shadow-xl hover:shadow-sky-500/20 flex items-center gap-2">
+                    View My Work
+                    <span class="iconify text-base transition-transform duration-300 group-hover:translate-x-1" data-icon="lucide:arrow-right"></span>
+                </a>
+                <a href="#contact" class="px-8 py-4 border border-white/10 text-white text-sm font-medium rounded-full hover:bg-white/5 hover:border-white/20 transition-all duration-300">
+                    Get In Touch
+                </a>
+            </div>
+
+            <div class="reveal absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-surface-600">Scroll</span>
+                <div class="w-5 h-8 rounded-full border border-surface-700 flex items-start justify-center p-1.5">
+                    <div class="w-1 h-2 bg-surface-500 rounded-full animate-bounce"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Marquee -->
+    <div class="relative border-y border-white/5 bg-surface-950/50 py-4 overflow-hidden">
+        <div class="animate-marquee flex items-center gap-12 whitespace-nowrap">
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:brain"></span> AI/ML</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:workflow"></span> Automation</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:code-2"></span> Python</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:globe"></span> React / Next.js</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:database"></span> PostgreSQL</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:bot"></span> LangChain</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:cloud"></span> AWS</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:bar-chart-3"></span> Business Analytics</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:brain"></span> AI/ML</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:workflow"></span> Automation</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:code-2"></span> Python</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:globe"></span> React / Next.js</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:database"></span> PostgreSQL</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:bot"></span> LangChain</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:cloud"></span> AWS</span>
+            <span class="text-surface-800">•</span>
+            <span class="text-xs uppercase tracking-[0.2em] text-surface-600 flex items-center gap-2"><span class="iconify text-sky-500/50" data-icon="lucide:bar-chart-3"></span> Business Analytics</span>
+            <span class="text-surface-800">•</span>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-24 md:py-32 overflow-hidden">
+        <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-sky-500/5 rounded-full blur-[150px]"></div>
+
+        <div class="relative z-10 max-w-screen-2xl mx-auto px-6">
+            <div class="reveal mb-16 md:mb-20">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-500 mb-4 block">About Me</span>
+                <h2 class="font-heading font-semibold text-4xl md:text-5xl tracking-tight text-white">
+                    Two Minds,<br>One Vision<span class="text-sky-500">.</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 md:gap-8">
+                <div class="reveal card-spotlight gradient-border rounded-2xl bg-white/[0.02] p-8 md:p-10 group hover:bg-white/[0.04] transition-colors duration-500">
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center">
+                                <span class="iconify text-sky-500 text-xl" data-icon="lucide:code-2"></span>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-semibold text-xl text-white">The Engineer</h3>
+                                <p class="text-xs text-surface-500 uppercase tracking-wider">Software & AI</p>
+                            </div>
+                        </div>
+                        <p class="text-surface-400 font-light leading-relaxed mb-6">
+                            I architect intelligent systems that think, adapt, and automate. From building full-stack web applications to designing LLM-powered pipelines, I write code that eliminates manual work and scales effortlessly.
+                        </p>
+                        <p class="text-surface-400 font-light leading-relaxed mb-8">
+                            My engineering philosophy is simple: <span class="text-white/80">build things that pay for themselves in time saved.</span> Every script, every API, every model I deploy is measured by the hours it gives back.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag-pill px-3 py-1.5 text-xs border border-white/10 rounded-full text-surface-400 cursor-default">Python</span>
+                            <span class="tag-pill px-3 py-1.5 text-xs border border-white/10 rounded-full text-surface-400 cursor-default">React</span>
+                            <span class="tag-pill px-3 py-1.5 text-xs border border-white/10 rounded-full text-surface-400 cursor-default">Node.js</span>
+                            <span class="tag-pill px-3 py-1.5 text-xs border border-white/10 rounded-full text-surface-400 cursor-default">LangChain</span>
+                            <span class="tag-pill px-3 py-1.5 text-xs border border-white/10 rounded-full text-surface-400 cursor-default">OpenAI API</span>
+                            <span class="tag-pill px-3 py-1.5 text-xs border border-white/10 rounded-full text-surface-400 cursor-default">PostgreSQL</span>
+                            <span class="tag-pill px-3 py-1.5 text-xs border border-white/10 rounded-full text-surface-400 cursor-default">Docker</span>
+                            <span class="tag-pill px-3 py-1.5 text-xs border border-white/10 rounded-full text-surface-400 cursor-default">AWS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal card-spotlight gradient-border rounded-2xl bg-white/[0.02] p-8 md:p-10 group hover:bg-white/[0.04] transition-colors duration-500">
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-8">
+                            <div class="w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center">
+                                <span class="iconify text-sky-500 text-xl" data-icon="lucide:trending-up"></span>
+                            </div>
+                            <div>
+                                <h3 class="font-heading font-semibold text-xl text-white">The Strategist</h3>
+                                <p class="text-xs text-surface-500 uppercase tracking-wider">BBA Background</p>
+                            </div>
+                        </div>
+                        <p class="text-surface-400 font-light leading-relaxed mb-6">
+                            With a BBA foundation, I don't just build technology — I understand <span class="text-white/80">why</span> it matters. I speak the language of ROI, operational efficiency, and market positioning as fluently as I write Python.
+                        </p>
+                        <p class="text-surface-400 font-light leading-relaxed mb-8">
+                            This dual perspective means I can sit with a CEO and map business processes, then turn around and build the automation that transforms those processes into competitive advantages. <span class="text-white/80">Strategy informs code. Code executes strategy.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag-pill px-3 py-1.5 text-xs border border-white/10 rounded-full text-surface-400 cursor-default">Business Strategy</span>
+                            <span class="tag-pill px-3 py-1.5 text-xs border border-white/10 rounded-full text-surface-400 cursor-default">Process Optimization</span>
+                            <span class="tag-pill px-3 py-1.5 text-xs border border-white/10 rounded-full text-surface-400 cursor-default">Financial Analysis</span>
+                            <span class="tag-pill px-3 py-1.5 text-xs border border-white/10 rounded-full text-surface-400 cursor-default">Market Research</span>
+                            <span class="tag-pill px-3 py-1.5 text-xs border border-white/10 rounded-full text-surface-400 cursor-default">Operations Mgmt</span>
+                            <span class="tag-pill px-3 py-1.5 text-xs border border-white/10 rounded-full text-surface-400 cursor-default">Digital Transformation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 md:mt-16">
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-heading font-semibold text-white mb-1" data-count="30">0+</div>
+                    <div class="text-xs uppercase tracking-wider text-surface-500">Projects Delivered</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-heading font-semibold text-white mb-1" data-count="500">0+</div>
+                    <div class="text-xs uppercase tracking-wider text-surface-500">Hours Automated</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-heading font-semibold text-white mb-1" data-count="15">0+</div>
+                    <div class="text-xs uppercase tracking-wider text-surface-500">AI Models Deployed</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-3xl md:text-4xl font-heading font-semibold text-white mb-1" data-count="98">0%</div>
+                    <div class="text-xs uppercase tracking-wider text-surface-500">Client Satisfaction</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="relative py-24 md:py-32 border-t border-white/5">
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-sky-500/5 rounded-full blur-[150px]"></div>
+
+        <div class="relative z-10 max-w-screen-2xl mx-auto px-6">
+            <div class="reveal flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12 md:mb-16">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-500 mb-4 block">Selected Work</span>
+                    <h2 class="font-heading font-semibold text-4xl md:text-5xl tracking-tight text-white">
+                        Projects<span class="text-sky-500">.</span>
+                    </h2>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button class="filter-btn active px-4 py-2 text-xs font-medium uppercase tracking-wider rounded-full border border-white/10 transition-all duration-300" data-filter="all">All</button>
+                    <button class="filter-btn px-4 py-2 text-xs font-medium uppercase tracking-wider rounded-full border border-white/10 text-surface-500 transition-all duration-300" data-filter="web">Web Apps</button>
+                    <button class="filter-btn px-4 py-2 text-xs font-medium uppercase tracking-wider rounded-full border border-white/10 text-surface-500 transition-all duration-300" data-filter="automation">Automation</button>
+                    <button class="filter-btn px-4 py-2 text-xs font-medium uppercase tracking-wider rounded-full border border-white/10 text-surface-500 transition-all duration-300" data-filter="ai">AI/ML</button>
+                </div>
+            </div>
+
+            <div id="projects-grid" class="grid md:grid-cols-2 gap-6 md:gap-8 stagger-children">
+
+                <div class="reveal project-card card-spotlight gradient-border rounded-2xl bg-white/[0.02] overflow-hidden group hover:bg-white/[0.04] transition-all duration-500" data-category="web ai">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://picsum.photos/seed/ai-dashboard-2024/800/500.jpg" alt="AI-Powered Analytics Dashboard" class="project-img w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-950 via-surface-950/50 to-transparent"></div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider bg-sky-500/90 text-white rounded-full">Web App</span>
+                            <span class="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider bg-white/10 backdrop-blur-sm text-white rounded-full">AI/ML</span>
+                        </div>
+                    </div>
+                    <div class="relative z-10 p-8">
+                        <h3 class="font-heading font-semibold text-xl text-white mb-3 group-hover:text-sky-400 transition-colors duration-300">AI-Powered Analytics Dashboard</h3>
+                        <p class="text-surface-400 font-light text-sm leading-relaxed mb-6">Real-time business intelligence platform with GPT-4 powered natural language querying. Users ask questions in plain English and get instant data visualizations and insights.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Next.js</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Python</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">OpenAI</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">PostgreSQL</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">D3.js</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <a href="#" class="flex items-center gap-2 text-xs font-medium text-sky-500 hover:text-sky-400 transition-colors">
+                                <span class="iconify" data-icon="lucide:external-link"></span> Live Demo
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-xs font-medium text-surface-500 hover:text-white transition-colors">
+                                <span class="iconify" data-icon="lucide:github"></span> Source
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal project-card card-spotlight gradient-border rounded-2xl bg-white/[0.02] overflow-hidden group hover:bg-white/[0.04] transition-all duration-500" data-category="automation">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://picsum.photos/seed/automation-pipeline-dark/800/500.jpg" alt="Enterprise Lead Automation" class="project-img w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-950 via-surface-950/50 to-transparent"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/90 text-white rounded-full">Automation</span>
+                        </div>
+                    </div>
+                    <div class="relative z-10 p-8">
+                        <h3 class="font-heading font-semibold text-xl text-white mb-3 group-hover:text-sky-400 transition-colors duration-300">Enterprise Lead Automation Pipeline</h3>
+                        <p class="text-surface-400 font-light text-sm leading-relaxed mb-6">End-to-end automation that ingests 5,000+ leads/day, enriches data via AI, scores leads, auto-assigns to sales reps, and triggers personalized outreach sequences.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Python</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">n8n</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Airtable</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">OpenAI</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">SendGrid</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <a href="#" class="flex items-center gap-2 text-xs font-medium text-sky-500 hover:text-sky-400 transition-colors">
+                                <span class="iconify" data-icon="lucide:external-link"></span> Case Study
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-xs font-medium text-surface-500 hover:text-white transition-colors">
+                                <span class="iconify" data-icon="lucide:github"></span> Source
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal project-card card-spotlight gradient-border rounded-2xl bg-white/[0.02] overflow-hidden group hover:bg-white/[0.04] transition-all duration-500" data-category="ai">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://picsum.photos/seed/chatbot-interface-ai/800/500.jpg" alt="Multi-Modal Customer Support Agent" class="project-img w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-950 via-surface-950/50 to-transparent"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider bg-purple-500/90 text-white rounded-full">AI/ML</span>
+                        </div>
+                    </div>
+                    <div class="relative z-10 p-8">
+                        <h3 class="font-heading font-semibold text-xl text-white mb-3 group-hover:text-sky-400 transition-colors duration-300">Multi-Modal Customer Support Agent</h3>
+                        <p class="text-surface-400 font-light text-sm leading-relaxed mb-6">RAG-powered support agent that handles text, voice, and image inputs. Reduced support ticket volume by 67% and average resolution time from 4 hours to 3 minutes.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">LangChain</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Pinecone</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">FastAPI</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Whisper</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">React</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <a href="#" class="flex items-center gap-2 text-xs font-medium text-sky-500 hover:text-sky-400 transition-colors">
+                                <span class="iconify" data-icon="lucide:external-link"></span> Live Demo
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-xs font-medium text-surface-500 hover:text-white transition-colors">
+                                <span class="iconify" data-icon="lucide:github"></span> Source
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal project-card card-spotlight gradient-border rounded-2xl bg-white/[0.02] overflow-hidden group hover:bg-white/[0.04] transition-all duration-500" data-category="web">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://picsum.photos/seed/saas-platform-dark-ui/800/500.jpg" alt="SaaS Subscription Platform" class="project-img w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-950 via-surface-950/50 to-transparent"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider bg-sky-500/90 text-white rounded-full">Web App</span>
+                        </div>
+                    </div>
+                    <div class="relative z-10 p-8">
+                        <h3 class="font-heading font-semibold text-xl text-white mb-3 group-hover:text-sky-400 transition-colors duration-300">SaaS Subscription Management Platform</h3>
+                        <p class="text-surface-400 font-light text-sm leading-relaxed mb-6">Full-stack platform for managing SaaS subscriptions with Stripe integration, usage metering, automated billing, and a beautiful admin dashboard with revenue analytics.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Next.js</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">TypeScript</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Prisma</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Stripe</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Tailwind</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <a href="#" class="flex items-center gap-2 text-xs font-medium text-sky-500 hover:text-sky-400 transition-colors">
+                                <span class="iconify" data-icon="lucide:external-link"></span> Live Demo
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-xs font-medium text-surface-500 hover:text-white transition-colors">
+                                <span class="iconify" data-icon="lucide:github"></span> Source
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal project-card card-spotlight gradient-border rounded-2xl bg-white/[0.02] overflow-hidden group hover:bg-white/[0.04] transition-all duration-500" data-category="automation ai">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://picsum.photos/seed/document-ai-processing/800/500.jpg" alt="Intelligent Document Processor" class="project-img w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-950 via-surface-950/50 to-transparent"></div>
+                        <div class="absolute top-4 left-4 flex gap-2">
+                            <span class="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/90 text-white rounded-full">Automation</span>
+                            <span class="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider bg-purple-500/90 text-white rounded-full">AI/ML</span>
+                        </div>
+                    </div>
+                    <div class="relative z-10 p-8">
+                        <h3 class="font-heading font-semibold text-xl text-white mb-3 group-hover:text-sky-400 transition-colors duration-300">Intelligent Document Processor</h3>
+                        <p class="text-surface-400 font-light text-sm leading-relaxed mb-6">Automated pipeline that extracts, classifies, and routes documents from emails. Processes invoices, contracts, and compliance docs with 99.2% accuracy using fine-tuned models.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Python</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">AWS Textract</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">GPT-4 Vision</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">SQS</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Lambda</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <a href="#" class="flex items-center gap-2 text-xs font-medium text-sky-500 hover:text-sky-400 transition-colors">
+                                <span class="iconify" data-icon="lucide:external-link"></span> Case Study
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-xs font-medium text-surface-500 hover:text-white transition-colors">
+                                <span class="iconify" data-icon="lucide:github"></span> Source
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal project-card card-spotlight gradient-border rounded-2xl bg-white/[0.02] overflow-hidden group hover:bg-white/[0.04] transition-all duration-500" data-category="automation">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="https://picsum.photos/seed/social-media-automation/800/500.jpg" alt="Social Media Content Engine" class="project-img w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-surface-950 via-surface-950/50 to-transparent"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider bg-emerald-500/90 text-white rounded-full">Automation</span>
+                        </div>
+                    </div>
+                    <div class="relative z-10 p-8">
+                        <h3 class="font-heading font-semibold text-xl text-white mb-3 group-hover:text-sky-400 transition-colors duration-300">Social Media Content Engine</h3>
+                        <p class="text-surface-400 font-light text-sm leading-relaxed mb-6">Automated content pipeline that generates brand-aligned posts using AI, schedules across 5 platforms, and provides performance analytics with A/B testing capabilities.</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Python</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Claude API</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Make.com</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Canva API</span>
+                            <span class="text-[10px] px-2 py-1 bg-white/5 rounded text-surface-500">Redis</span>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <a href="#" class="flex items-center gap-2 text-xs font-medium text-sky-500 hover:text-sky-400 transition-colors">
+                                <span class="iconify" data-icon="lucide:external-link"></span> Live Demo
+                            </a>
+                            <a href="#" class="flex items-center gap-2 text-xs font-medium text-surface-500 hover:text-white transition-colors">
+                                <span class="iconify" data-icon="lucide:github"></span> Source
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="relative py-24 md:py-32 border-t border-white/5">
+        <div class="relative z-10 max-w-screen-2xl mx-auto px-6">
+            <div class="reveal mb-16 md:mb-20 text-center">
+                <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-500 mb-4 block">Tech Stack</span>
+                <h2 class="font-heading font-semibold text-4xl md:text-5xl tracking-tight text-white">
+                    Tools I Work With<span class="text-sky-500">.</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 md:gap-6">
+                <div class="reveal group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 hover:bg-sky-500/5 transition-all duration-500 cursor-default">
+                    <span class="iconify text-3xl text-surface-500 group-hover:text-sky-500 transition-colors duration-300" data-icon="logos:python"></span>
+                    <span class="text-xs font-medium text-surface-500 group-hover:text-white transition-colors">Python</span>
+                </div>
+                <div class="reveal group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 hover:bg-sky-500/5 transition-all duration-500 cursor-default">
+                    <span class="iconify text-3xl text-surface-500 group-hover:text-sky-500 transition-colors duration-300" data-icon="logos:react"></span>
+                    <span class="text-xs font-medium text-surface-500 group-hover:text-white transition-colors">React</span>
+                </div>
+                <div class="reveal group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 hover:bg-sky-500/5 transition-all duration-500 cursor-default">
+                    <span class="iconify text-3xl text-surface-500 group-hover:text-sky-500 transition-colors duration-300" data-icon="logos:nextjs-icon"></span>
+                    <span class="text-xs font-medium text-surface-500 group-hover:text-white transition-colors">Next.js</span>
+                </div>
+                <div class="reveal group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 hover:bg-sky-500/5 transition-all duration-500 cursor-default">
+                    <span class="iconify text-3xl text-surface-500 group-hover:text-sky-500 transition-colors duration-300" data-icon="logos:nodejs-icon"></span>
+                    <span class="text-xs font-medium text-surface-500 group-hover:text-white transition-colors">Node.js</span>
+                </div>
+                <div class="reveal group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 hover:bg-sky-500/5 transition-all duration-500 cursor-default">
+                    <span class="iconify text-3xl text-surface-500 group-hover:text-sky-500 transition-colors duration-300" data-icon="logos:postgresql"></span>
+                    <span class="text-xs font-medium text-surface-500 group-hover:text-white transition-colors">PostgreSQL</span>
+                </div>
+                <div class="reveal group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 hover:bg-sky-500/5 transition-all duration-500 cursor-default">
+                    <span class="iconify text-3xl text-surface-500 group-hover:text-sky-500 transition-colors duration-300" data-icon="logos:docker-icon"></span>
+                    <span class="text-xs font-medium text-surface-500 group-hover:text-white transition-colors">Docker</span>
+                </div>
+                <div class="reveal group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 hover:bg-sky-500/5 transition-all duration-500 cursor-default">
+                    <span class="iconify text-3xl text-surface-500 group-hover:text-sky-500 transition-colors duration-300" data-icon="logos:aws"></span>
+                    <span class="text-xs font-medium text-surface-500 group-hover:text-white transition-colors">AWS</span>
+                </div>
+                <div class="reveal group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 hover:bg-sky-500/5 transition-all duration-500 cursor-default">
+                    <span class="iconify text-3xl text-surface-500 group-hover:text-sky-500 transition-colors duration-300" data-icon="logos:openai-icon"></span>
+                    <span class="text-xs font-medium text-surface-500 group-hover:text-white transition-colors">OpenAI</span>
+                </div>
+                <div class="reveal group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 hover:bg-sky-500/5 transition-all duration-500 cursor-default">
+                    <span class="iconify text-3xl text-surface-500 group-hover:text-sky-500 transition-colors duration-300" data-icon="logos:langchain-icon"></span>
+                    <span class="text-xs font-medium text-surface-500 group-hover:text-white transition-colors">LangChain</span>
+                </div>
+                <div class="reveal group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 hover:bg-sky-500/5 transition-all duration-500 cursor-default">
+                    <span class="iconify text-3xl text-surface-500 group-hover:text-sky-500 transition-colors duration-300" data-icon="logos:git-icon"></span>
+                    <span class="text-xs font-medium text-surface-500 group-hover:text-white transition-colors">Git</span>
+                </div>
+                <div class="reveal group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 hover:bg-sky-500/5 transition-all duration-500 cursor-default">
+                    <span class="iconify text-3xl text-surface-500 group-hover:text-sky-500 transition-colors duration-300" data-icon="logos:tailwindcss-icon"></span>
+                    <span class="text-xs font-medium text-surface-500 group-hover:text-white transition-colors">Tailwind</span>
+                </div>
+                <div class="reveal group flex flex-col items-center gap-3 p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-sky-500/30 hover:bg-sky-500/5 transition-all duration-500 cursor-default">
+                    <span class="iconify text-3xl text-surface-500 group-hover:text-sky-500 transition-colors duration-300" data-icon="logos:typescript-icon"></span>
+                    <span class="text-xs font-medium text-surface-500 group-hover:text-white transition-colors">TypeScript</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-24 md:py-32 border-t border-white/5 overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-sky-500/5 rounded-full blur-[200px]"></div>
+
+        <div class="relative z-10 max-w-screen-2xl mx-auto px-6">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-16">
+                <div class="lg:col-span-5 reveal">
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-500 mb-4 block">Get In Touch</span>
+                    <h2 class="font-heading font-semibold text-4xl md:text-5xl tracking-tight text-white mb-6">
+                        Let's Build<br>Something Great<span class="text-sky-500">.</span>
+                    </h2>
+                    <p class="text-surface-400 font-light leading-relaxed mb-10">
+                        Whether you need an AI-powered automation, a full-stack web application, or strategic technical consulting — I'm here to turn your vision into reality.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-sky-500/30 transition-colors">
+                                <span class="iconify text-surface-500 group-hover:text-sky-500 transition-colors" data-icon="lucide:mail"></span>
+                            </div>
+                            <div>
+                                <div class="text-xs text-surface-600 uppercase tracking-wider mb-0.5">Email</div>
+                                <a href="mailto:haseeb13640q@gmail.com" class="text-sm text-white hover:text-sky-400 transition-colors">haseeb13640q@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-sky-500/30 transition-colors">
+                                <span class="iconify text-surface-500 group-hover:text-sky-500 transition-colors" data-icon="lucide:map-pin"></span>
+                            </div>
+                            <div>
+                                <div class="text-xs text-surface-600 uppercase tracking-wider mb-0.5">Location</div>
+                                <div class="text-sm text-white">Available Worldwide (Remote)</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 group">
+                            <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-sky-500/30 transition-colors">
+                                <span class="iconify text-surface-500 group-hover:text-sky-500 transition-colors" data-icon="lucide:clock"></span>
+                            </div>
+                            <div>
+                                <div class="text-xs text-surface-600 uppercase tracking-wider mb-0.5">Response Time</div>
+                                <div class="text-sm text-white">Within 24 hours</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3 mt-10">
+                        <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-surface-500 hover:text-sky-500 hover:border-sky-500/30 transition-all duration-300">
+                            <span class="iconify text-base" data-icon="lucide:github"></span>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-surface-500 hover:text-sky-500 hover:border-sky-500/30 transition-all duration-300">
+                            <span class="iconify text-base" data-icon="lucide:linkedin"></span>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-surface-500 hover:text-sky-500 hover:border-sky-500/30 transition-all duration-300">
+                            <span class="iconify text-base" data-icon="lucide:twitter"></span>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-surface-500 hover:text-sky-500 hover:border-sky-500/30 transition-all duration-300">
+                            <span class="iconify text-base" data-icon="lucide:youtube"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 reveal">
+                    <form id="contact-form" class="card-spotlight gradient-border rounded-2xl bg-white/[0.02] backdrop-blur-sm p-8 md:p-10">
+                        <div class="relative z-10">
+                            <div class="grid sm:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label class="block text-xs font-medium uppercase tracking-wider text-surface-500 mb-3">Name *</label>
+                                    <input type="text" name="name" required placeholder="John Doe"
+                                        class="input-glow w-full px-4 py-3.5 bg-white/[0.03] border border-white/10 rounded-xl text-sm text-white placeholder-surface-600 outline-none focus:border-sky-500/50 transition-all duration-300">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium uppercase tracking-wider text-surface-500 mb-3">Email *</label>
+                                    <input type="email" name="email" required placeholder="john@company.com"
+                                        class="input-glow w-full px-4 py-3.5 bg-white/[0.03] border border-white/10 rounded-xl text-sm text-white placeholder-surface-600 outline-none focus:border-sky-500/50 transition-all duration-300">
+                                </div>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-xs font-medium uppercase tracking-wider text-surface-500 mb-3">Project Type</label>
+                                <select name="type"
+                                    class="input-glow w-full px-4 py-3.5 bg-white/[0.03] border border-white/10 rounded-xl text-sm text-surface-400 outline-none focus:border-sky-500/50 transition-all duration-300 appearance-none cursor-pointer"
+                                    style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23525252%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22m6 9 6 6 6-6%22/%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 16px center;">
+                                    <option value="">Select a project type...</option>
+                                    <option value="web-app">Web Application</option>
+                                    <option value="automation">AI Automation</option>
+                                    <option value="ai-ml">AI/ML Solution</option>
+                                    <option value="consulting">Technical Consulting</option>
+                                    <option value="other">Something Else</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-6">
+                                <label class="block text-xs font-medium uppercase tracking-wider text-surface-500 mb-3">Budget Range</label>
+                                <div class="grid grid-cols-4 gap-2">
+                                    <label class="budget-option cursor-pointer">
+                                        <input type="radio" name="budget" value="5k-10k" class="sr-only peer">
+                                        <div class="px-3 py-2.5 text-center text-xs border border-white/10 rounded-lg text-surface-500 peer-checked:border-sky-500/50 peer-checked:bg-sky-500/10 peer-checked:text-sky-500 hover:border-white/20 transition-all duration-300">$5K–$10K</div>
+                                    </label>
+                                    <label class="budget-option cursor-pointer">
+                                        <input type="radio" name="budget" value="10k-25k" class="sr-only peer">
+                                        <div class="px-3 py-2.5 text-center text-xs border border-white/10 rounded-lg text-surface-500 peer-checked:border-sky-500/50 peer-checked:bg-sky-500/10 peer-checked:text-sky-500 hover:border-white/20 transition-all duration-300">$10K–$25K</div>
+                                    </label>
+                                    <label class="budget-option cursor-pointer">
+                                        <input type="radio" name="budget" value="25k-50k" class="sr-only peer">
+                                        <div class="px-3 py-2.5 text-center text-xs border border-white/10 rounded-lg text-surface-500 peer-checked:border-sky-500/50 peer-checked:bg-sky-500/10 peer-checked:text-sky-500 hover:border-white/20 transition-all duration-300">$25K–$50K</div>
+                                    </label>
+                                    <label class="budget-option cursor-pointer">
+                                        <input type="radio" name="budget" value="50k+" class="sr-only peer">
+                                        <div class="px-3 py-2.5 text-center text-xs border border-white/10 rounded-lg text-surface-500 peer-checked:border-sky-500/50 peer-checked:bg-sky-500/10 peer-checked:text-sky-500 hover:border-white/20 transition-all duration-300">$50K+</div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="mb-8">
+                                <label class="block text-xs font-medium uppercase tracking-wider text-surface-500 mb-3">Project Details *</label>
+                                <textarea name="message" required rows="5" placeholder="Tell me about your project, goals, and timeline..."
+                                    class="input-glow w-full px-4 py-3.5 bg-white/[0.03] border border-white/10 rounded-xl text-sm text-white placeholder-surface-600 outline-none focus:border-sky-500/50 transition-all duration-300 resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" id="submit-btn"
+                                class="w-full sm:w-auto px-10 py-4 bg-white text-surface-950 text-sm font-medium rounded-full hover:bg-sky-500 hover:text-white transition-all duration-300 hover:shadow-xl hover:shadow-sky-500/20 flex items-center justify-center gap-2">
+                                <span id="btn-text">Send Message</span>
+                                <span class="iconify text-base" data-icon="lucide:send" id="btn-icon"></span>
+                                <svg id="btn-spinner" class="hidden animate-spin h-4 w-4" viewBox="0 0 24 24">
+                                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"></circle>
+                                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 py-12">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-7 h-7 rounded-lg bg-sky-500 flex items-center justify-center">
+                        <span class="iconify text-white text-xs" data-icon="lucide:terminal"></span>
+                    </div>
+                    <span class="font-heading font-semibold text-sm text-white tracking-tight">dev<span class="text-sky-500">.</span>folio</span>
+                </div>
+                <p class="text-xs text-surface-600">
+                    © 2025 — Designed & Built with
+                    <span class="iconify inline text-sky-500 text-[10px] -mt-0.5" data-icon="lucide:heart"></span>
+                    and lots of
+                    <span class="font-mono text-surface-500">coffee()</span>
+                </p>
+                <div class="flex items-center gap-4">
+                    <a href="#" class="text-surface-600 hover:text-sky-500 transition-colors"><span class="iconify text-base" data-icon="lucide:github"></span></a>
+                    <a href="#" class="text-surface-600 hover:text-sky-500 transition-colors"><span class="iconify text-base" data-icon="lucide:linkedin"></span></a>
+                    <a href="#" class="text-surface-600 hover:text-sky-500 transition-colors"><span class="iconify text-base" data-icon="lucide:twitter"></span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const typewriterWords = [
+            'AI Automation',
+            'Intelligent Systems',
+            'Web Applications',
+            'Business Solutions',
+            'Scalable Pipelines',
+            'Smart Workflows'
+        ];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterEl = document.getElementById('typewriter-text');
+
+        function typewrite() {
+            const currentWord = typewriterWords[wordIndex];
+            if (isDeleting) {
+                typewriterEl.textContent = currentWord.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterEl.textContent = currentWord.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let speed = isDeleting ? 40 : 80;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                speed = 2500;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % typewriterWords.length;
+                speed = 400;
+            }
+
+            setTimeout(typewrite, speed);
+        }
+        typewrite();
+
+        const navbar = document.getElementById('navbar');
+        let lastScrollY = 0;
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (scrollY > 80) {
+                navbar.style.background = 'rgba(10, 10, 10, 0.85)';
+                navbar.style.backdropFilter = 'blur(20px)';
+                navbar.style.borderBottom = '1px solid rgba(255,255,255,0.05)';
+            } else {
+                navbar.style.background = 'transparent';
+                navbar.style.backdropFilter = 'none';
+                navbar.style.borderBottom = '1px solid transparent';
+            }
+            lastScrollY = scrollY;
+        });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        let menuOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.setAttribute('data-icon', menuOpen ? 'lucide:x' : 'lucide:menu');
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuOpen = false;
+                menuIcon.setAttribute('data-icon', 'lucide:menu');
+            });
+        });
+
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        document.querySelectorAll('.card-spotlight').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+            });
+        });
+
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-sky-500', 'text-white', 'border-sky-500');
+                    b.classList.add('text-surface-500');
+                });
+                btn.classList.add('active', 'bg-sky-500', 'text-white', 'border-sky-500');
+                btn.classList.remove('text-surface-500');
+
+                const filter = btn.dataset.filter;
+
+                projectCards.forEach(card => {
+                    const categories = card.dataset.category;
+                    if (filter === 'all' || categories.includes(filter)) {
+                        card.style.display = '';
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        requestAnimationFrame(() => {
+                            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        });
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => { card.style.display = 'none'; }, 400);
+                    }
+                });
+            });
+        });
+
+        document.querySelector('.filter-btn.active').classList.add('bg-sky-500', 'text-white', 'border-sky-500');
+        document.querySelector('.filter-btn.active').classList.remove('text-surface-500');
+
+        const counters = document.querySelectorAll('[data-count]');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.count);
+                    const suffix = el.textContent.replace('0', '');
+                    let current = 0;
+                    const increment = target / 60;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(timer);
+                        }
+                        el.textContent = Math.floor(current) + suffix;
+                    }, 25);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        counters.forEach(c => counterObserver.observe(c));
+
+        const contactForm = document.getElementById('contact-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnIcon = document.getElementById('btn-icon');
+        const btnSpinner = document.getElementById('btn-spinner');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = contactForm.name.value.trim();
+            const email = contactForm.email.value.trim();
+            const message = contactForm.message.value.trim();
+
+            if (!name || !email || !message) {
+                showToast('Please fill in all required fields.', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            btnText.textContent = 'Sending...';
+            btnIcon.classList.add('hidden');
+            btnSpinner.classList.remove('hidden');
+
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                btnText.textContent = 'Send Message';
+                btnIcon.classList.remove('hidden');
+                btnSpinner.classList.add('hidden');
+                contactForm.reset();
+                showToast('Message sent successfully! I\'ll get back to you within 24 hours.', 'success');
+            }, 2000);
+        });
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const icon = type === 'success' ? 'lucide:check-circle' : 'lucide:alert-circle';
+            const borderColor = type === 'success' ? 'border-emerald-500/30' : 'border-red-500/30';
+            const iconColor = type === 'success' ? 'text-emerald-400' : 'text-red-400';
+
+            toast.className = `toast flex items-start gap-3 px-5 py-4 bg-surface-900/95 backdrop-blur-xl border ${borderColor} rounded-xl shadow-2xl max-w-sm`;
+            toast.innerHTML = `
+                <span class="iconify ${iconColor} text-lg mt-0.5 flex-shrink-0" data-icon="${icon}"></span>
+                <p class="text-sm text-surface-300 font-light leading-relaxed">${message}</p>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.add('show'));
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 5000);
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
